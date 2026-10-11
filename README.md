@@ -19,6 +19,7 @@ writes the WHMCS hook files and language override entries.
 
 - WHMCS installed and configured.
 - Access to the server where WHMCS is hosted.
+- Bash 4 or newer (the installer uses associative arrays) and GNU `sed` for removal.
 - Basic knowledge of using the command line.
 
 ### Installation Steps
@@ -39,7 +40,11 @@ writes the WHMCS hook files and language override entries.
 Once installed, the hook will:
 
 - **Pre-Submit Check**: Prevent the ticket submission if the user has unresolved tickets, showing an error message.
-- **Post-Submit Check**: Log an error if an attempt is made to open multiple tickets, though the primary prevention is handled before submission.
+- **Validation Hook**: The generated `preventMultipleTicketsPostSubmit.php`
+  actually registers `TicketOpenValidation`; it logs and throws `ProgramExit`
+  when more than one matching ticket already exists. Its filename does not
+  mean it runs after submission. Verify the one-existing-ticket case in your
+  WHMCS environment before relying on it as an enforcement boundary.
 
 ### Translations
 
@@ -64,7 +69,7 @@ To remove the prevention system, including the hook and translations, follow the
    Execute the same script and choose the removal option:
 
    ```bash
-   ./preventMultipleTickets.sh
+   bash preventMultipleTickets.sh
    ```
 
 2. **Follow the Prompts**
